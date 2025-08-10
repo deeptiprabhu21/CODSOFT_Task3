@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - My E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // This script shows which product was selected based on the URL
+    window.onload = function() {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get("product");
+      const productName = {
+        1: "Product 1 - ₹499",
+        2: "Product 2 - ₹799",
+        3: "Product 3 - ₹999"
+      };
+      if (productId && productName[productId]) {
+        document.getElementById("product-info").innerText = productName[productId];
+      }
+    }
+  </script>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<div class="container">
+  <h1>Checkout</h1>
+  <p id="product-info">Selected Product</p>
+  <form action="#" method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="address" placeholder="Delivery Address" required>
+    <button type="submit">Place Order</button>
+  </form>
+</div>
+</body>
+</html>
+
+
